@@ -4,7 +4,7 @@
 
 Web para buscar alojamientos en Miami, inspirada en Airbnb. Permite filtrar estancias, ordenarlas por precio, situarlas en un mapa y calcular el coste de una reserva.
 
-<!-- DEMO (opcional): si publicas la web, sustituye este comentario por **[Ver la demo](https://...)** -->
+**[Ver la demo](https://staybnb-jg.vercel.app)**
 
 ![Recorrido por Staybnb: buscar un apartamento, abrir su ficha y volver al catálogo sin perder la búsqueda](docs/demo.gif)
 
