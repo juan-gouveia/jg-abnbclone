@@ -13,10 +13,11 @@ Web para buscar alojamientos en Miami, inspirada en Airbnb. Permite filtrar esta
 - **Buscar** alojamientos por título, con resultados que cambian mientras escribes en la página de inicio.
 - **Filtrar** por categoría: playa, apartamento, habitación o montaña.
 - **Ordenar** el catálogo por precio y ver los resultados en un mapa de Google.
-- **Compartir una búsqueda**: el texto y la categoría se guardan en la dirección del catálogo, por ejemplo `/catalog?query=loft&category=Apartment`.
+- **Compartir una búsqueda**: los filtros y el orden se guardan en la dirección de la página, por ejemplo `/catalog?query=loft&category=Apartment`.
 - **Consultar el detalle** de cada alojamiento: galería de fotos, valoración, anfitrión y servicios.
 - **Calcular el total** según las noches elegidas en el calendario, con un selector de 1 a 4 huéspedes que no modifica el precio.
-- **Volver al catálogo** sin perder la búsqueda ni la categoría.
+- **Simular una reserva** y ver un resumen con las fechas, los huéspedes y el total.
+- **Volver a los resultados** sin perder la búsqueda, la categoría ni el orden.
 
 ![Catálogo de Staybnb ordenado por precio, con el aviso «Map unavailable» en el lugar del mapa](docs/catalogo.png)
 
@@ -67,11 +68,12 @@ npm run build
 | `app/` | Las páginas: inicio, `/catalog` y `/rooms/[id]` |
 | `components/` | Buscador, filtros, tarjetas, mapa, galería y reserva |
 | `data/` | Los 10 alojamientos y 3 anfitriones de ejemplo |
+| `lib/` | Lectura y creación de las URL de búsqueda |
 | `types/` | Tipos de TypeScript compartidos |
 
 ## Decisiones técnicas
 
-- **La búsqueda del catálogo vive en la URL.** Así se conserva al recargar la página y se puede enviar en un enlace.
+- **La búsqueda y el orden viven en la URL.** Así se conservan al recargar la página y al volver de un alojamiento, y se pueden enviar en un enlace.
 - **Cada ficha sabe de dónde vienes.** La tarjeta añade el origen a la dirección del detalle, y la página lo valida: el botón de volver solo puede llevar al inicio o al catálogo, nunca a una web externa.
 - **El mapa es opcional.** El proyecto se puede probar sin crear una cuenta en Google Cloud.
 
@@ -86,8 +88,8 @@ Desarrollé el proyecto con un agente de programación. Antes de crear cada pág
 
 ## Limitaciones
 
-- El botón «Reserve» y el menú de usuario todavía no realizan ninguna acción.
-- El orden por precio no se conserva al volver de un alojamiento, y los filtros de la página de inicio tampoco.
+- La reserva es simulada: muestra una confirmación, pero no se procesa nada.
+- El menú de usuario todavía no realiza ninguna acción.
 - Los datos son locales y la carga del inicio y del detalle está simulada: no hay backend.
 - No hay pruebas automáticas.
 

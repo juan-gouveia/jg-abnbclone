@@ -5,13 +5,14 @@ import { SiteLogo } from "@/components/site-logo";
 interface HomeHeaderProps {
   query: string;
   onQueryChange: (query: string) => void;
+  onReset: () => void;
   onSearchSubmit: (event: FormEvent<HTMLFormElement>) => void;
 }
 
-export const HomeHeader = ({ query, onQueryChange, onSearchSubmit }: HomeHeaderProps) => {
+export const HomeHeader = ({ query, onQueryChange, onReset, onSearchSubmit }: HomeHeaderProps) => {
   return (
     <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-4 md:px-8">
-      <SiteLogo />
+      <SiteLogo onClick={onReset} />
       <form onSubmit={onSearchSubmit} className="relative mx-auto hidden w-full max-w-md sm:block">
         <span className="sr-only">Search stays</span>
         <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />

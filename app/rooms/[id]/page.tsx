@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { RoomDetail } from "@/components/room-detail";
 import { rooms } from "@/data/rooms";
+import { searchParamNames } from "@/lib/search-href";
 
 interface RoomPageProps {
   params: Promise<{ id: string }>;
@@ -12,7 +13,7 @@ const getReturnHref = (value: string | string[] | undefined) => {
 
   const url = new URL(value, "https://staybnb.local");
   const allowedPath = url.pathname === "/" || url.pathname === "/catalog";
-  const allowedParams = [...url.searchParams.keys()].every((key) => key === "query" || key === "category");
+  const allowedParams = [...url.searchParams.keys()].every((key) => searchParamNames.includes(key));
 
   return url.origin === "https://staybnb.local" && allowedPath && allowedParams ? `${url.pathname}${url.search}` : "/catalog";
 };
