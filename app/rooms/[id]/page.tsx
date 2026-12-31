@@ -8,7 +8,7 @@ interface RoomPageProps {
 }
 
 const getReturnHref = (value: string | string[] | undefined) => {
-  if (typeof value !== "string") return "/catalog";
+  if (typeof value !== "string" || !URL.canParse(value, "https://staybnb.local")) return "/catalog";
 
   const url = new URL(value, "https://staybnb.local");
   const allowedPath = url.pathname === "/" || url.pathname === "/catalog";

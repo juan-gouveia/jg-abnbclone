@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Staybnb
 
-## Getting Started
+Web para buscar alojamientos en Miami, inspirada en Airbnb. Permite filtrar estancias, ordenarlas por precio, situarlas en un mapa y calcular el coste de una reserva.
 
-First, run the development server:
+<!-- DEMO (opcional): si publicas la web, sustituye este comentario por **[Ver la demo](https://...)** -->
+
+<!-- IMAGEN PRINCIPAL: guarda el GIF o la captura en docs/ y sustituye este comentario por:
+![Recorrido por Staybnb: buscar un alojamiento, abrir su ficha y elegir fechas](docs/demo.gif)
+-->
+
+> Es un proyecto de práctica de frontend, sin relación con Airbnb. Los alojamientos y anfitriones son ficticios, y no se procesan reservas.
+
+## Qué se puede hacer
+
+- **Buscar** alojamientos por título, con resultados que cambian mientras escribes en la página de inicio.
+- **Filtrar** por categoría: playa, apartamento, habitación o montaña.
+- **Ordenar** el catálogo por precio y ver los resultados en un mapa de Google.
+- **Compartir una búsqueda**: el texto y la categoría se guardan en la dirección del catálogo, por ejemplo `/catalog?query=loft&category=Apartment`.
+- **Consultar el detalle** de cada alojamiento: galería de fotos, valoración, anfitrión y servicios.
+- **Calcular el total** según las noches elegidas en el calendario, con un selector de 1 a 4 huéspedes que no modifica el precio.
+- **Volver al catálogo** sin perder la búsqueda ni la categoría.
+
+<!-- CAPTURAS: guárdalas en docs/ y sustituye este comentario por:
+![Catálogo de Staybnb ordenado por precio, con el mapa](docs/catalogo.png)
+
+![Detalle de un alojamiento en Staybnb](docs/detalle.png)
+
+<img src="docs/detalle-movil.png" alt="Detalle de un alojamiento de Staybnb en el móvil" width="280">
+-->
+
+## Tecnologías
+
+Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4. El calendario usa React DayPicker; los iconos, Lucide; y el mapa, la API de Google Maps.
+
+## Cómo ejecutarlo
+
+Necesitas Node.js 20.9 o posterior.
 
 ```bash
+git clone https://github.com/juan-gouveia/jg-abnbclone.git
+cd jg-abnbclone
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Mapa (opcional)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Para activarlo, crea un archivo `.env.local` en la raíz con una clave que tenga acceso a la Maps JavaScript API:
 
-## Learn More
+```env
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=tu_clave
+```
 
-To learn more about Next.js, take a look at the following resources:
+La clave es visible en el navegador, así que conviene limitarla a tu dominio y a esa API en Google Cloud. Sin ella, el resto de la web funciona y el catálogo muestra un aviso en lugar del mapa.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Comprobaciones
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run lint
+npm run build
+```
 
-## Deploy on Vercel
+## Cómo está organizado
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Carpeta | Contenido |
+|---|---|
+| `app/` | Las páginas: inicio, `/catalog` y `/rooms/[id]` |
+| `components/` | Buscador, filtros, tarjetas, mapa, galería y reserva |
+| `data/` | Los 10 alojamientos y 3 anfitriones de ejemplo |
+| `types/` | Tipos de TypeScript compartidos |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Decisiones técnicas
+
+- **La búsqueda del catálogo vive en la URL.** Así se conserva al recargar la página y se puede enviar en un enlace.
+- **Cada ficha sabe de dónde vienes.** La tarjeta añade el origen a la dirección del detalle, y la página lo valida: el botón de volver solo puede llevar al inicio o al catálogo, nunca a una web externa.
+- **El mapa es opcional.** El proyecto se puede probar sin crear una cuenta en Google Cloud.
+
+## Retos y aprendizajes
+
+- **El botón de volver perdía la búsqueda.** Decidía el destino con `document.referrer`, que no cambia al navegar dentro de la aplicación, así que podía llevar al catálogo sin filtros. Ahora el origen viaja en la URL. *Aprendizaje: en una SPA, el navegador no registra cada cambio de página como una visita nueva.*
+- **Una dirección mal formada rompía la ficha.** La página comprobaba que el destino de regreso fuera interno, pero un valor como `?from=http://` provocaba un error antes de llegar a esa comprobación. Ahora se descarta y se vuelve al catálogo. *Aprendizaje: antes de validar un dato externo, hay que asegurarse de que se puede leer.*
+
+## Cómo se hizo
+
+Desarrollé el proyecto con un agente de programación. Antes de crear cada página, escribí en [`context.md`](context.md) sus requisitos y las reglas del código. El historial de commits refleja ese orden: primero las instrucciones y después el desarrollo.
+
+## Limitaciones
+
+- El botón «Reserve» y el menú de usuario todavía no realizan ninguna acción.
+- El orden por precio no se conserva al volver de un alojamiento, y los filtros de la página de inicio tampoco.
+- Los datos son locales y la carga del inicio y del detalle está simulada: no hay backend.
+- No hay pruebas automáticas.
+
+## Autor
+
+Juan Gouveia · [GitHub](https://github.com/juan-gouveia)
