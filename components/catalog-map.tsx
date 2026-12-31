@@ -43,5 +43,5 @@ export const CatalogMap = ({ rooms }: CatalogMapProps) => {
     return <div className="flex h-80 items-center justify-center rounded-lg bg-zinc-100 text-center md:h-[calc(100vh-8rem)]"><div><MapPinned className="mx-auto size-8 text-rose-500" aria-hidden="true" /><p className="mt-3 font-semibold">Map unavailable</p><p className="mt-1 max-w-52 text-sm text-zinc-600">Add a Google Maps API key to view stay locations.</p></div></div>;
   }
 
-  return <div className="relative h-80 overflow-hidden rounded-lg bg-zinc-100 md:h-[calc(100vh-8rem)]"><Script src={`https://maps.googleapis.com/maps/api/js?key=${googleMapsKey}`} strategy="afterInteractive" onLoad={() => setIsApiLoaded(true)} onError={() => setIsApiLoaded(false)} /><div ref={mapElement} className="size-full" aria-label="Map of stay locations" role="region" /></div>;
+  return <div className="relative h-80 overflow-hidden rounded-lg bg-zinc-100 md:h-[calc(100vh-8rem)]"><Script src={`https://maps.googleapis.com/maps/api/js?key=${googleMapsKey}`} strategy="afterInteractive" onReady={() => setIsApiLoaded(true)} onError={() => setIsApiLoaded(false)} /><div ref={mapElement} className="size-full" aria-label="Map of stay locations" role="region" /></div>;
 };
