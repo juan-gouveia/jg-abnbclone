@@ -4,7 +4,7 @@
 
 Web para buscar alojamientos en Miami, inspirada en Airbnb. Permite filtrar estancias, ordenarlas por precio, situarlas en un mapa y calcular el coste de una reserva.
 
-**[Ver la demo](https://staybnb-jg.vercel.app)**
+**[Ver la demo](https://staybnb-jg.vercel.app)** · [Read in English](README.en.md)
 
 ![Recorrido por Staybnb: buscar un apartamento, abrir su ficha y volver al catálogo sin perder la búsqueda](docs/demo.gif)
 
@@ -92,9 +92,8 @@ Desarrollé el proyecto con un agente de programación. Antes de crear cada pág
 ## Limitaciones
 
 - La reserva es simulada: muestra una confirmación, pero no se procesa nada.
-- El menú de usuario todavía no realiza ninguna acción.
 - Los datos son locales y la carga del inicio y del detalle está simulada: no hay backend.
-- Las pruebas automáticas cubren los filtros, las URL, las noches y la reserva, no la interfaz completa.
+- Las pruebas automáticas cubren los filtros, las URL, las noches, la reserva y el menú de usuario, no la interfaz completa.
 
 ## Autor
 
