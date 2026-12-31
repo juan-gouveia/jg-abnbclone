@@ -1,6 +1,7 @@
-import { Search, UserRound } from "lucide-react";
+import { Search } from "lucide-react";
 import type { FormEvent } from "react";
 import { SiteLogo } from "@/components/site-logo";
+import { UserMenu } from "@/components/user-menu";
 
 interface HomeHeaderProps {
   query: string;
@@ -17,9 +18,7 @@ export const HomeHeader = ({ query, onQueryChange, onReset, onSearchSubmit }: Ho
         <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
         <input value={query} onChange={(event) => onQueryChange(event.target.value)} aria-label="Search stays" placeholder="Search stays" className="h-11 w-full rounded-full border border-zinc-300 bg-white pl-11 pr-4 text-sm outline-none transition focus:border-zinc-900" />
       </form>
-      <button type="button" aria-label="Open user menu" className="ml-auto grid size-10 shrink-0 place-items-center rounded-full border border-zinc-300 text-zinc-700 transition hover:border-zinc-900 hover:text-zinc-950">
-        <UserRound className="size-5" aria-hidden="true" />
-      </button>
+      <UserMenu />
     </div>
   );
 };
