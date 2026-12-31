@@ -1,6 +1,5 @@
 import { ArrowDownUp } from "lucide-react";
-
-export type PriceOrder = "ascending" | "descending";
+import type { PriceOrder } from "@/lib/search-href";
 
 interface CatalogHeaderProps {
   resultCount: number;
