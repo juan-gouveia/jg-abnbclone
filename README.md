@@ -4,9 +4,7 @@ Web para buscar alojamientos en Miami, inspirada en Airbnb. Permite filtrar esta
 
 <!-- DEMO (opcional): si publicas la web, sustituye este comentario por **[Ver la demo](https://...)** -->
 
-<!-- IMAGEN PRINCIPAL: guarda el GIF o la captura en docs/ y sustituye este comentario por:
-![Recorrido por Staybnb: buscar un alojamiento, abrir su ficha y elegir fechas](docs/demo.gif)
--->
+![Recorrido por Staybnb: buscar un apartamento, abrir su ficha y volver al catálogo sin perder la búsqueda](docs/demo.gif)
 
 > Es un proyecto de práctica de frontend, sin relación con Airbnb. Los alojamientos y anfitriones son ficticios, y no se procesan reservas.
 
@@ -20,13 +18,13 @@ Web para buscar alojamientos en Miami, inspirada en Airbnb. Permite filtrar esta
 - **Calcular el total** según las noches elegidas en el calendario, con un selector de 1 a 4 huéspedes que no modifica el precio.
 - **Volver al catálogo** sin perder la búsqueda ni la categoría.
 
-<!-- CAPTURAS: guárdalas en docs/ y sustituye este comentario por:
-![Catálogo de Staybnb ordenado por precio, con el mapa](docs/catalogo.png)
+![Catálogo de Staybnb ordenado por precio, con el aviso «Map unavailable» en el lugar del mapa](docs/catalogo.png)
 
-![Detalle de un alojamiento en Staybnb](docs/detalle.png)
+> En las imágenes aparece «Map unavailable» porque se hicieron sin una clave de Google Maps. Para ver el mapa, [añade la tuya](#mapa-opcional).
+
+![Detalle de un alojamiento en Staybnb, con cuatro noches elegidas en el calendario y su total](docs/detalle.png)
 
 <img src="docs/detalle-movil.png" alt="Detalle de un alojamiento de Staybnb en el móvil" width="280">
--->
 
 ## Tecnologías
 
