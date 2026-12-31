@@ -4,15 +4,13 @@ import { Minus, Plus } from "lucide-react";
 import { DayPicker, type DateRange } from "react-day-picker";
 import { useState } from "react";
 import { ReservationConfirmation } from "@/components/reservation-confirmation";
+import { countNights } from "@/lib/count-nights";
 
 interface ReservationCardProps {
   price: number;
 }
 
 const formatDate = (date: Date) => new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(date);
-
-// Rounding absorbs the 23- and 25-hour days of daylight saving changes.
-const countNights = (from: Date, to: Date) => Math.round((to.getTime() - from.getTime()) / 86_400_000);
 
 const rangeEdge = "bg-rose-50 [&>button]:bg-rose-500! [&>button]:text-white";
 

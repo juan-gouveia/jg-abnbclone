@@ -2,22 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RoomDetail } from "@/components/room-detail";
 import { rooms } from "@/data/rooms";
-import { searchParamNames } from "@/lib/search-href";
+import { getReturnHref } from "@/lib/search-href";
 
 interface RoomPageProps {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ from?: string | string[] }>;
 }
-
-const getReturnHref = (value: string | string[] | undefined) => {
-  if (typeof value !== "string" || !URL.canParse(value, "https://staybnb.local")) return "/catalog";
-
-  const url = new URL(value, "https://staybnb.local");
-  const allowedPath = url.pathname === "/" || url.pathname === "/catalog";
-  const allowedParams = [...url.searchParams.keys()].every((key) => searchParamNames.includes(key));
-
-  return url.origin === "https://staybnb.local" && allowedPath && allowedParams ? `${url.pathname}${url.search}` : "/catalog";
-};
 
 export const generateMetadata = async ({ params }: RoomPageProps): Promise<Metadata> => {
   const { id } = await params;

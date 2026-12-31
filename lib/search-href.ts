@@ -2,7 +2,7 @@ import { roomCategories, type RoomCategory } from "@/types/room";
 
 export type PriceOrder = "ascending" | "descending";
 
-export const searchParamNames = ["query", "category", "order"];
+const searchParamNames = ["query", "category", "order"];
 
 interface SearchFilters {
   query?: string;
@@ -23,4 +23,14 @@ export const buildSearchHref = (path: "/" | "/catalog", { query = "", category, 
   if (order === "descending") params.set("order", order);
 
   return params.size ? `${path}?${params}` : path;
+};
+
+export const getReturnHref = (value: string | string[] | undefined) => {
+  if (typeof value !== "string" || !URL.canParse(value, "https://staybnb.local")) return "/catalog";
+
+  const url = new URL(value, "https://staybnb.local");
+  const allowedPath = url.pathname === "/" || url.pathname === "/catalog";
+  const allowedParams = [...url.searchParams.keys()].every((key) => searchParamNames.includes(key));
+
+  return url.origin === "https://staybnb.local" && allowedPath && allowedParams ? `${url.pathname}${url.search}` : "/catalog";
 };

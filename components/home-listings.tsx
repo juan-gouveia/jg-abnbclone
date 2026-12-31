@@ -6,6 +6,7 @@ import { CategoryFilter } from "@/components/category-filter";
 import { HomeHeader } from "@/components/home-header";
 import { LoadingIndicator } from "@/components/loading-indicator";
 import { RoomCard } from "@/components/room-card";
+import { filterRooms } from "@/lib/filter-rooms";
 import { buildSearchHref, parseCategory } from "@/lib/search-href";
 import type { Room, RoomCategory } from "@/types/room";
 
@@ -30,10 +31,7 @@ export const HomeListings = ({ rooms: allRooms }: HomeListingsProps) => {
     return () => window.clearTimeout(timer);
   }, [allRooms]);
 
-  const visibleRooms = rooms.filter((room) => {
-    const matchesQuery = room.title.toLowerCase().includes(query.trim().toLowerCase());
-    return matchesQuery && (!activeCategory || room.category === activeCategory);
-  });
+  const visibleRooms = filterRooms(rooms, query, activeCategory);
 
   const updateFilters = (nextQuery: string, nextCategory: RoomCategory | null) => {
     setQuery(nextQuery);

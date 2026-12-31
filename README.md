@@ -1,5 +1,7 @@
 # Staybnb
 
+[![CI](https://github.com/juan-gouveia/jg-abnbclone/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/juan-gouveia/jg-abnbclone/actions/workflows/ci.yml)
+
 Web para buscar alojamientos en Miami, inspirada en Airbnb. Permite filtrar estancias, ordenarlas por precio, situarlas en un mapa y calcular el coste de una reserva.
 
 <!-- DEMO (opcional): si publicas la web, sustituye este comentario por **[Ver la demo](https://...)** -->
@@ -54,12 +56,13 @@ NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=tu_clave
 
 La clave es visible en el navegador, así que conviene limitarla a tu dominio y a esa API en Google Cloud. Sin ella, el resto de la web funciona y el catálogo muestra un aviso en lugar del mapa.
 
-### Comprobaciones
+### Pruebas
 
 ```bash
-npm run lint
-npm run build
+npm test
 ```
+
+Usan Vitest y Testing Library, y necesitan Node.js 22.22.2 o posterior. GitHub Actions las ejecuta, junto con el lint y el build, en cada pull request.
 
 ## Cómo está organizado
 
@@ -68,7 +71,7 @@ npm run build
 | `app/` | Las páginas: inicio, `/catalog` y `/rooms/[id]` |
 | `components/` | Buscador, filtros, tarjetas, mapa, galería y reserva |
 | `data/` | Los 10 alojamientos y 3 anfitriones de ejemplo |
-| `lib/` | Lectura y creación de las URL de búsqueda |
+| `lib/` | Filtros, URL de búsqueda y cálculo de noches |
 | `types/` | Tipos de TypeScript compartidos |
 
 ## Decisiones técnicas
@@ -91,7 +94,7 @@ Desarrollé el proyecto con un agente de programación. Antes de crear cada pág
 - La reserva es simulada: muestra una confirmación, pero no se procesa nada.
 - El menú de usuario todavía no realiza ninguna acción.
 - Los datos son locales y la carga del inicio y del detalle está simulada: no hay backend.
-- No hay pruebas automáticas.
+- Las pruebas automáticas cubren los filtros, las URL, las noches y la reserva, no la interfaz completa.
 
 ## Autor
 
