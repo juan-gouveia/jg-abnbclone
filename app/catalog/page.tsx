@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { CatalogListings } from "@/components/catalog-listings";
 import { rooms } from "@/data/rooms";
 import { parseCategory } from "@/lib/search-href";
+
+export const metadata: Metadata = {
+  title: "Stays in Miami",
+};
 
 const CatalogPage = async (props: PageProps<"/catalog">) => {
   const { category, query } = await props.searchParams;

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RoomDetail } from "@/components/room-detail";
 import { rooms } from "@/data/rooms";
@@ -16,6 +17,21 @@ const getReturnHref = (value: string | string[] | undefined) => {
   const allowedParams = [...url.searchParams.keys()].every((key) => searchParamNames.includes(key));
 
   return url.origin === "https://staybnb.local" && allowedPath && allowedParams ? `${url.pathname}${url.search}` : "/catalog";
+};
+
+export const generateMetadata = async ({ params }: RoomPageProps): Promise<Metadata> => {
+  const { id } = await params;
+  const room = rooms.find((item) => item.id === id);
+
+  if (!room) return { title: "Page not found" };
+
+  const description = `${room.location}. $${room.price} per night, rated ${room.rating} out of 5 by ${room.reviewCount} guests.`;
+
+  return {
+    title: room.title,
+    description,
+    openGraph: { title: room.title, description, images: [{ url: room.imageUrl, alt: room.imageAlt }] },
+  };
 };
 
 const RoomPage = async ({ params, searchParams }: RoomPageProps) => {

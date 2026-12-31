@@ -53,8 +53,7 @@ export const HomeListings = ({ rooms: allRooms }: HomeListingsProps) => {
       <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white/95 backdrop-blur">
         <HomeHeader query={query} onQueryChange={handleQueryChange} onReset={() => updateFilters("", null)} onSearchSubmit={handleSearchSubmit} />
         <form onSubmit={handleSearchSubmit} className="relative mx-4 mb-3 block sm:hidden">
-          <span className="sr-only">Search stays</span>
-          <input value={query} onChange={(event) => handleQueryChange(event.target.value)} placeholder="Search stays" className="h-11 w-full rounded-full border border-zinc-300 bg-white px-4 text-sm outline-none transition focus:border-zinc-900" />
+          <input value={query} onChange={(event) => handleQueryChange(event.target.value)} aria-label="Search stays" placeholder="Search stays" className="h-11 w-full rounded-full border border-zinc-300 bg-white px-4 text-sm outline-none transition focus:border-zinc-900" />
         </form>
         <CategoryFilter activeCategory={activeCategory} onCategoryChange={(category) => updateFilters(query, category)} />
       </header>

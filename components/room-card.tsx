@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Photo } from "@/components/photo";
 import { Rating } from "@/components/rating";
 import type { Room } from "@/types/room";
 
@@ -12,7 +12,7 @@ export const RoomCard = ({ room, sourceHref }: RoomCardProps) => {
   return (
     <Link href={`/rooms/${room.id}?from=${encodeURIComponent(sourceHref)}`} className="group block">
       <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-zinc-100">
-        <Image
+        <Photo
           src={room.imageUrl}
           alt={room.imageAlt}
           fill
